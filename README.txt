@@ -1,1 +1,0 @@
-Añade tus archivos MP3 a esta carpeta. Luego edita playlist.json y cambia title, artist y src por la ruta de cada canción. Ejemplo: {"title":"Nombre","artist":"Artista","src":"music/mi-cancion.mp3"}. Los archivos deben estar dentro del repositorio publicado en GitHub Pages. El navegador puede requerir que el usuario pulse Reproducir; el autoplay no está garantizado.
