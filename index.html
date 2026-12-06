@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="3105 Studio: crea, edita y extrae patches.">
+<title>3105 Studio</title>
+<link rel="manifest" href="./manifest-light.json">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<script src="./theme-bootstrap.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">31</div><div><b>3105 Studio</b><small>PATCH WORKSPACE</small></div></div>
+    <div class="side-label" data-i18n="workspace">WORKSPACE</div>
+    <button class="nav-item active" data-view="home"><span>⌂</span><span data-i18n="home">Inicio</span></button>
+    <button class="nav-item" data-view="create"><span>＋</span><span data-i18n="create">Crear patch</span></button>
+    <button class="nav-item" data-view="edit"><span>✎</span><span data-i18n="edit">Editar patch</span></button>
+    <button class="nav-item" data-view="extract"><span>⇩</span><span data-i18n="extract">Extraer patch</span></button>
+    <div class="sidebar-bottom">
+      <button class="nav-item" data-view="info"><span>ⓘ</span><span data-i18n="about">Información</span></button>
+      <div class="sidebar-note"><span class="status-dot"></span> <span data-i18n="local">Procesamiento local</span><small data-i18n="private">Tus archivos no se suben a ningún servidor.</small></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+      <div class="breadcrumb">3105 Studio <span>/</span> <b id="pageTitle">Inicio</b></div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option></select>
+        <button class="icon-btn" id="themeToggle" title="Cambiar tema">◐</button>
+      </div>
+    </header>
+    <div class="content">
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div><div class="eyebrow"><span class="status-dot"></span> PATCH MANAGEMENT STUDIO</div><h1>Tu espacio para<br><span>gestionar patches.</span></h1><p>Crea, organiza, modifica y extrae tus archivos desde una sola herramienta.</p>
+          <div class="hero-actions"><button class="btn primary" data-go="create">＋ Crear patch</button><button class="btn secondary" data-go="edit">Editar existente ↗</button></div></div>
+          <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="file-card"><div class="file-icon">3105</div><b>PATCH FILE</b><small>LOCAL WORKSPACE</small><div class="file-line"></div><div class="file-line short"></div><div class="file-foot"><span>● READY</span><span>v1.0</span></div></div></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">OVERVIEW</div><h2>Acceso rápido</h2></div><span class="muted">Herramientas principales</span></div>
+        <div class="tool-grid">
+          <button class="tool-card" data-go="create"><span class="tool-symbol purple">＋</span><b>Crear patch</b><small>Empieza un nuevo archivo con tus recursos.</small><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-go="edit"><span class="tool-symbol blue">✎</span><b>Editar patch</b><small>Abre un patch y modifica sus datos.</small><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-go="extract"><span class="tool-symbol green">⇩</span><b>Extraer patch</b><small>Consulta y descarga el contenido.</small><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="section-heading history-heading"><div><div class="eyebrow">LOCAL LIBRARY</div><h2>Actividad reciente</h2></div><button class="text-btn" id="clearHistory">Limpiar historial</button></div>
+        <div class="history-panel" id="history"><div class="empty-state"><div class="empty-icon">▤</div><b>Aún no hay actividad</b><p>Los archivos que generes o abras aparecerán aquí.</p></div></div>
+        <p class="notice"><b>Nota de compatibilidad:</b> esta reconstrucción utiliza un contenedor 3105 propio para las operaciones de creación y edición. No se garantiza compatibilidad con patches cifrados o creados por la versión original hasta validar su formato exacto.</p>
+      </section>
+      <section class="view" id="view-create">
+        <div class="page-intro"><div class="eyebrow">BUILD WORKFLOW</div><h1>Crear <span>patch.</span></h1><p>Configura los datos y añade los archivos que quieres incluir.</p></div>
+        <div class="workspace-grid"><div class="panel">
+          <div class="panel-title"><div><span class="step">01</span><b>Configuración</b></div><span class="muted">Datos generales</span></div>
+          <label>Nombre del patch<input id="createName" placeholder="Mi nuevo patch" maxlength="80"></label>
+          <label>Bundle ID<input id="createBundle" placeholder="com.ejemplo.app" value="com.dts.freefireth"></label>
+          <label>Ruta de destino<input id="createRoute" placeholder="Ej. /Documents/Resources"></label>
+          <div class="panel-title file-title"><div><span class="step">02</span><b>Archivos</b></div><span class="muted" id="createCount">0 archivos</span></div>
+          <label class="dropzone" id="createDrop"><input type="file" id="createFiles" multiple hidden><span class="upload-icon">↑</span><b>Arrastra tus archivos aquí</b><small>o <u>selecciona desde tu dispositivo</u></small><small class="muted">Puedes seleccionar varios archivos.</small></label>
+          <div id="createFileList" class="file-list"></div>
+          <button class="btn primary full" id="buildPatch">Crear y descargar patch <span>→</span></button>
+        </div><div class="panel side-panel"><div class="panel-title"><b>Resumen</b><span class="live-pill">● LIVE</span></div><div class="summary-number" id="createSummaryCount">0 <small>archivos</small></div><p class="muted">Archivos seleccionados para incluir en el patch.</p><div class="summary-row"><span>Formato</span><b>.3105</b></div><div class="summary-row"><span>Procesamiento</span><b>En tu dispositivo</b></div><div class="summary-row"><span>Estado</span><b id="createStatus">Esperando archivos</b></div><div class="tip-box">Los archivos se procesan localmente en tu navegador. No se envían a internet.</div></div></div>
+      </section>
+      <section class="view" id="view-edit">
+        <div class="page-intro"><div class="eyebrow">PATCH EDITOR</div><h1>Editar <span>patch.</span></h1><p>Abre un archivo creado con 3105 Studio para actualizar sus datos o recursos.</p></div>
+        <div class="panel narrow"><label class="dropzone compact"><input type="file" id="editInput" accept=".3105,.json" hidden><span class="upload-icon">↥</span><b id="editPrompt">Selecciona un archivo .3105</b><small>Elige un archivo desde tu dispositivo.</small></label><div id="editWorkspace" hidden><div class="divider"></div><label>Nombre<input id="editName"></label><label>Bundle ID<input id="editBundle"></label><label>Ruta<input id="editRoute"></label><div class="panel-title"><b>Contenido del patch</b><span class="muted" id="editCount"></span></div><div id="editFiles" class="file-list"></div><label class="add-files">＋ Añadir más archivos<input type="file" id="editAdd" multiple hidden></label><button class="btn primary full" id="saveEdit">Guardar cambios y descargar</button></div></div>
+      </section>
+      <section class="view" id="view-extract">
+        <div class="page-intro"><div class="eyebrow">EXTRACTION TOOL</div><h1>Extraer <span>patch.</span></h1><p>Inspecciona el contenido y descarga sus archivos individualmente.</p></div>
+        <div class="panel narrow"><label class="dropzone compact"><input type="file" id="extractInput" accept=".3105,.json" hidden><span class="upload-icon">⇩</span><b id="extractPrompt">Selecciona un archivo .3105</b><small>El contenido se leerá localmente.</small></label><div id="extractWorkspace" hidden><div class="divider"></div><div class="extract-meta" id="extractMeta"></div><div class="file-list" id="extractFiles"></div><button class="btn secondary full" id="downloadAll">Descargar contenido como JSON</button></div></div>
+      </section>
+      <section class="view" id="view-info"><div class="page-intro"><div class="eyebrow">ABOUT THE PROJECT</div><h1>Acerca de <span>3105 Studio.</span></h1><p>Un espacio local para administrar archivos de patch.</p></div><div class="panel info-panel"><div class="brand-mark large">31</div><h2>3105 Studio</h2><p>Reconstrucción independiente de la interfaz y flujo de trabajo a partir de los fragmentos compartidos.</p><div class="summary-row"><span>Versión</span><b>1.0.0</b></div><div class="summary-row"><span>Formato interno</span><b>3105 Studio JSON container</b></div><div class="summary-row"><span>Privacidad</span><b>Procesamiento local</b></div><p class="notice">Esta versión no afirma ser el software oficial ni garantiza abrir archivos .3105 propietarios, cifrados o generados por otras herramientas.</p></div></section>
+    </div>
+    <footer>3105 STUDIO <span>•</span> LOCAL PATCH WORKSPACE <span class="footer-right">MADE FOR YOUR WORKFLOW</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="./i18n.js"></script><script src="./app.js"></script><script src="./enhancements.js"></script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./service-worker.js").catch(()=>{});</script>
+</body></html>
